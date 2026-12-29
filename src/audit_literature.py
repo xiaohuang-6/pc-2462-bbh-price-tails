@@ -17,7 +17,8 @@ import sys
 import flint
 
 if sys.flags.optimize:
-    raise SystemExit("ERROR: Python -O / PYTHONOPTIMIZE is refused.")
+    print("ERROR: Python -O / PYTHONOPTIMIZE is refused.", file=sys.stderr)
+    sys.exit(2)
 
 flint.ctx.dps = 80
 
@@ -162,20 +163,24 @@ def compute_all():
         "interpretation": "Confirms absolute normalization of Martel-Poisson Zerilli source and energy flux to <0.1%.",
     })
 
-    # AUD-09: Extrapolation order sensitivity N=2 -> N=4 on SXS:BBH:3994 Lev3 at u=400 & u=480
+    # AUD-09: Extrapolation order sensitivity N=2 -> N=4 on SXS:BBH:3994 Lev3 vs noise-free linear Zerilli
     n4_shift_400 = abs(t5["sxs_D0_sequence"]["3994"]["N4_vs_N2_u400_pct"])
     n4_shift_480 = abs(t5["sxs_D0_sequence"]["3994"]["N4_vs_N2_u480_pct"])
+    lin_n4_shift_400 = t5["N2_to_N4_shift_comparison"]["lin_r0_800_u400_pct"]
+    lin_n4_shift_480 = t5["N2_to_N4_shift_comparison"]["lin_r0_800_u480_pct"]
     checks.append({
         "id": "AUD-09",
-        "source": "SXS:BBH:3994 Lev3 ExtraWaveforms.h5 (N=2, 3, 4)",
-        "quantity": "Extrapolation-order amplitude spread |N4 - N2|/N2 at u=400 (and u=480)",
+        "source": "SXS:BBH:3994 Lev3 ExtraWaveforms.h5 vs noise-free linear r0=800 Zerilli (N=2, 3, 4)",
+        "quantity": "Extrapolation-order amplitude shift (N4 - N2)/N2 at u=400 (and u=480): NR vs noise-free linear",
         "printed_or_prior": 10.0,
         "recomputed_converged": round(n4_shift_400, 3),
         "u480_spread_pct": round(n4_shift_480, 3),
+        "linear_noise_free_u400_shift_pct": round(lin_n4_shift_400, 3),
+        "linear_noise_free_u480_shift_pct": round(lin_n4_shift_480, 3),
         "L2_noise_amp_ratio_N4_over_N2": round(t3["extrapolation_operator_24r"]["L2_ratio_N4_over_N2"], 3),
         "threshold_pct": 10.0,
         "flagged": bool(n4_shift_400 > 10.0),
-        "interpretation": "Polynomial extrapolation order dominates the systematic budget at u=400-480M, exceeding both D0 (100->400M) and q (1->3) variations.",
+        "interpretation": "RETRACTED prior 'noise amplification' reading for this ~15-17% N=2->4 shift: the noise-free linear Zerilli baseline displays the same shift (~16.6% at u=400, ~21.6% at u=480), proving it is primarily downward polynomial truncation bias from finite radii [300,1200] M. The 7.932x L2 noise amplification accounts only for excess erratic spread on coarse/short-window runs (e.g., Lev1 and 3995 N=4).",
     })
 
     # AUD-10: arXiv:2511.21898 finite-time Psi4_(2,2) tail exponent -5.92 vs asymptotic -6
@@ -222,9 +227,32 @@ def compute_all():
         "interpretation": "Verifies cylindrical symmetry of head-on collision after exact Wigner-D frame rotation.",
     })
 
+    # AUD-13: Downward finite-radius polynomial truncation bias of [300,1200] M N=2 vs linear scri+
+    scri8 = t5["linear_scri_plus_extrapolation"]["r0_800_h100"]["400"]
+    n2_bias_u400 = scri8["r800_extrap_N2_bias_vs_scri_pct"]
+    n4_bias_u400 = scri8["r800_extrap_N4_bias_vs_scri_pct"]
+    scri8_480 = t5["linear_scri_plus_extrapolation"]["r0_800_h100"]["480"]
+    n2_bias_u480 = scri8_480["r800_extrap_N2_bias_vs_scri_pct"]
+    n4_bias_u480 = scri8_480["r800_extrap_N4_bias_vs_scri_pct"]
+    checks.append({
+        "id": "AUD-13",
+        "source": "Linear r0=800M Zerilli 24-radius [300,1200]M polynomial fits vs R=5k..40k -> scri+ extrapolation",
+        "quantity": "Bias 100*(extrap_N2 - scri+)/scri+ at u=400M (and N=4 bias)",
+        "printed_or_prior": 0.0,
+        "recomputed_converged": round(n2_bias_u400, 3),
+        "N4_bias_vs_scri_pct": round(n4_bias_u400, 3),
+        "u480_N2_bias_vs_scri_pct": round(n2_bias_u480, 3),
+        "u480_N4_bias_vs_scri_pct": round(n4_bias_u480, 3),
+        "linear_scri_plus_u400": scri8["R2_invR_10k_20k_40k"],
+        "linear_scri_plus_err_pct": round(scri8["combined_err_pct"], 3),
+        "threshold_pct": 5.0,
+        "flagged": bool(abs(n2_bias_u400) > 5.0),
+        "interpretation": f"Matched-order N=2..4 agreement compares identically biased finite-radius polynomial fits and does NOT determine the news at future null infinity; for r0=800M, N=2 underestimates linear scri+ by {n2_bias_u400:.2f}% at u=400M ({n2_bias_u480:.2f}% at u=480M), while N=4 reduces the bias to {n4_bias_u400:.2f}% ({n4_bias_u480:.2f}% at u=480M).",
+    })
+
     manual_reading = [
         {"id": "MAN-01", "source": "https://arxiv.org/abs/2311.01300", "note": "Card source 1 (posed): LISA waveform modelling Living Rev Relativ 28, 9 (2025); PDF downloaded and catalogued."},
-        {"id": "MAN-02", "source": "https://arxiv.org/abs/2412.06887", "note": "Card source 2 (settled[0]): De Amicis et al., PRL (2025); v1 PDF read, Fig. 1, 3, 4, 5, 6, 7 & Table I/II PNGs inspected."},
+        {"id": "MAN-02", "source": "https://arxiv.org/abs/2412.06887", "note": "Card source 2 (settled[0]): De Amicis et al., PRL (2025); v1 PDF read, Fig. 1 (incl. inset), 3, 4, 5, 6, 7 & Table I/II PNGs inspected. Already reports agreement with linear infall, near-independence of D0 (Fig. 3), percent-level q dependence (p. 5), N=2 extrapolation decay bias vs RWZHyp scri+ (Fig. 5), and a growing late-time mismatch (p. 5, Fig. 1)."},
         {"id": "MAN-03", "source": "https://arxiv.org/abs/2606.02146", "note": "Card source 3 (progress): Leon Vega et al. (June 2026); v1 PDF read, pp. 2-4 PNGs inspected."},
         {"id": "MAN-04", "source": "https://arxiv.org/abs/2406.17018", "note": "Card settled[1] (PRD 110, 104005): De Amicis, Albanesi & Carullo (2024); v1 PDF read, Appendix A-B & Fig. 12 PNGs inspected."},
         {"id": "MAN-05", "source": "https://arxiv.org/abs/gr-qc/0502028", "note": "Martel & Poisson (2005), PRD 71, 104003; pp. 5-6, 8-9 PNGs visually checked for Eqs. (4.17)-(4.27) & (6.16)."},

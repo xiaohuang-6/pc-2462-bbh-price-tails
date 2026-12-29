@@ -16,7 +16,8 @@ import pathlib
 import sys
 
 if sys.flags.optimize:
-    raise SystemExit("ERROR: Python -O / PYTHONOPTIMIZE is refused.")
+    print("ERROR: Python -O / PYTHONOPTIMIZE is refused.", file=sys.stderr)
+    sys.exit(2)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT_PATH = ROOT / "data" / "results_t5.json"
@@ -41,14 +42,94 @@ def compute_all():
     r400_h05 = zruns["r0_400_h050_R5k"]
     r800_h10 = zruns["r0_800_h100_R5k"]
 
-    # 2. Grid convergence (r0=100: h=1.0 -> 0.5 -> 0.25) and outer radius check (r0=400: R=5k -> 10k)
+    # 2. Grid convergence (r0=100: h=1.0 -> 0.5 -> 0.25) and outer radius convergence (r0=400, 800: R=5k -> 10k -> 20k -> 40k)
     r100_h10 = zruns["r0_100_h100_R5k"]
     r100_h025 = zruns["r0_100_h025_R5k"]
     r400_R10k = zruns["r0_400_h050_R10k"]
     r400_R20k = zruns["r0_400_h050_R20k"]
+    r400_R40k = zruns["r0_400_h050_R40k"]
+    r800_R10k = zruns["r0_800_h100_R10k"]
+    r800_R20k = zruns["r0_800_h100_R20k"]
+    r800_R40k = zruns["r0_800_h100_R40k"]
 
     def rel_diff(a, b):
         return abs(a - b) / max(abs(b), 1e-30)
+
+    def lagrange_at_zero(xs, ys):
+        total = 0.0
+        for i, xi in enumerate(xs):
+            li = 1.0
+            for j, xj in enumerate(xs):
+                if i != j:
+                    li *= (0.0 - xj) / (xi - xj)
+            total += li * ys[i]
+        return total
+
+    def fit_inv_r_log(radii, ys):
+        # Fit y(R) = a0 + a1*(1/R) + a2*(ln(R)/R) exactly through 3 radii (10k, 20k, 40k)
+        # using 3x3 Gaussian elimination (deterministic, zero external deps).
+        rows = [[1.0, 1.0 / R, math.log(R) / R, y] for R, y in zip(radii, ys)]
+        n = 3
+        for k in range(n):
+            piv = max(range(k, n), key=lambda i: abs(rows[i][k]))
+            rows[k], rows[piv] = rows[piv], rows[k]
+            for i in range(k + 1, n):
+                fac = rows[i][k] / rows[k][k]
+                for j in range(k, n + 1):
+                    rows[i][j] -= fac * rows[k][j]
+        sol = [0.0] * n
+        for i in range(n - 1, -1, -1):
+            sol[i] = (rows[i][n] - sum(rows[i][j] * sol[j] for j in range(i + 1, n))) / rows[i][i]
+        return sol[0]
+
+    def extrap_scri(runs_4):
+        radii = [5000.0, 10000.0, 20000.0, 40000.0]
+        xs = [1.0 / R for R in radii]
+        out = {}
+        for u_idx, u_lbl in [(2, "300"), (3, "400"), (4, "480")]:
+            ys = [rr["far"]["rms_over_nu"][u_idx] for rr in runs_4]
+            r1_20_40 = lagrange_at_zero(xs[2:], ys[2:])
+            r2_10_40 = lagrange_at_zero(xs[1:], ys[1:])
+            r3_all4 = lagrange_at_zero(xs, ys)
+            log_10_40 = fit_inv_r_log(radii[1:], ys[1:])
+            # Conservative radial-extrapolation uncertainty: spread across R1(20k,40k), R2(10k,20k,40k), R3(5k..40k), and log(R)/R fit
+            cands = [r1_20_40, r2_10_40, r3_all4, log_10_40]
+            err_model = max(abs(c - r2_10_40) for c in cands)
+            out[u_lbl] = {
+                "R5k": ys[0],
+                "R10k": ys[1],
+                "R20k": ys[2],
+                "R40k": ys[3],
+                "R1_invR_20k_40k": r1_20_40,
+                "R2_invR_10k_20k_40k": r2_10_40,
+                "R3_invR_5k_to_40k": r3_all4,
+                "fit_invR_and_logR_over_R_10k_to_40k": log_10_40,
+                "radial_extrap_err_abs": err_model,
+                "radial_extrap_err_pct": 100.0 * err_model / r2_10_40,
+                "R40k_deficit_vs_R2_pct": 100.0 * (r2_10_40 - ys[3]) / r2_10_40,
+            }
+        out["p_300_400_by_R"] = [rr["far"]["p_300_400"] for rr in runs_4]
+        out["p_350_450_by_R"] = [rr["far"]["p_350_450"] for rr in runs_4]
+        out["p_300_400_R2_10k_40k"] = lagrange_at_zero(xs[1:], out["p_300_400_by_R"][1:])
+        out["p_300_400_R1_20k_40k"] = lagrange_at_zero(xs[2:], out["p_300_400_by_R"][2:])
+        return out
+
+    scri_r400 = extrap_scri([r400_h05, r400_R10k, r400_R20k, r400_R40k])
+    scri_r800 = extrap_scri([r800_h10, r800_R10k, r800_R20k, r800_R40k])
+    for u_lbl, u_idx in [("300", 2), ("400", 3), ("480", 4)]:
+        ref_r800 = scri_r800[u_lbl]["R2_invR_10k_20k_40k"]
+        ref_r400 = scri_r400[u_lbl]["R2_invR_10k_20k_40k"]
+        r0_diff = abs(ref_r800 - ref_r400)
+        tot_err = max(scri_r800[u_lbl]["radial_extrap_err_abs"], r0_diff)
+        scri_r800[u_lbl]["r0_400_vs_800_at_scri_abs"] = r0_diff
+        scri_r800[u_lbl]["r0_400_vs_800_at_scri_pct"] = 100.0 * r0_diff / ref_r800
+        scri_r800[u_lbl]["combined_err_abs"] = tot_err
+        scri_r800[u_lbl]["combined_err_pct"] = 100.0 * tot_err / ref_r800
+        for deg_lbl in ("N2", "N3", "N4"):
+            val8 = r800_h10[f"extrap_{deg_lbl}"]["rms_over_nu"][u_idx]
+            scri_r800[u_lbl][f"r800_extrap_{deg_lbl}_bias_vs_scri_pct"] = 100.0 * (val8 - ref_r800) / ref_r800
+            val4 = r400_h05[f"extrap_{deg_lbl}"]["rms_over_nu"][u_idx]
+            scri_r400[u_lbl][f"r400_extrap_{deg_lbl}_bias_vs_scri_pct"] = 100.0 * (val4 - ref_r400) / ref_r400
 
     conv_checks = {
         "r0_100_u400_h100_vs_h025_rel": rel_diff(r100_h10["far"]["rms_over_nu"][3], r100_h025["far"]["rms_over_nu"][3]),
@@ -59,10 +140,19 @@ def compute_all():
         "r0_400_u480_R5k_vs_R10k_rel": rel_diff(r400_h05["far"]["rms_over_nu"][4], r400_R10k["far"]["rms_over_nu"][4]),
         "r0_400_u400_R10k_vs_R20k_rel": rel_diff(r400_R10k["far"]["rms_over_nu"][3], r400_R20k["far"]["rms_over_nu"][3]),
         "r0_400_u480_R10k_vs_R20k_rel": rel_diff(r400_R10k["far"]["rms_over_nu"][4], r400_R20k["far"]["rms_over_nu"][4]),
+        "r0_400_u400_R20k_vs_R40k_rel": rel_diff(r400_R20k["far"]["rms_over_nu"][3], r400_R40k["far"]["rms_over_nu"][3]),
+        "r0_400_u480_R20k_vs_R40k_rel": rel_diff(r400_R20k["far"]["rms_over_nu"][4], r400_R40k["far"]["rms_over_nu"][4]),
         "r0_400_R20k_rms_over_nu": r400_R20k["far"]["rms_over_nu"],
+        "r0_400_R40k_rms_over_nu": r400_R40k["far"]["rms_over_nu"],
+        "r0_800_R40k_rms_over_nu": r800_R40k["far"]["rms_over_nu"],
         "r0_400_p_R5k": r400_h05["far"]["p_300_400"],
         "r0_400_p_R10k": r400_R10k["far"]["p_300_400"],
         "r0_400_p_R20k": r400_R20k["far"]["p_300_400"],
+        "r0_400_p_R40k": r400_R40k["far"]["p_300_400"],
+        "r0_800_p_R5k": r800_h10["far"]["p_300_400"],
+        "r0_800_p_R10k": r800_R10k["far"]["p_300_400"],
+        "r0_800_p_R20k": r800_R20k["far"]["p_300_400"],
+        "r0_800_p_R40k": r800_R40k["far"]["p_300_400"],
         "r0_400_u400_h100_vs_h050_rel": rel_diff(zruns["r0_400_h100_R5k"]["far"]["rms_over_nu"][3], r400_h05["far"]["rms_over_nu"][3]),
         "r0_400_u480_h100_vs_h050_rel": rel_diff(zruns["r0_400_h100_R5k"]["far"]["rms_over_nu"][4], r400_h05["far"]["rms_over_nu"][4]),
     }
@@ -162,10 +252,45 @@ def compute_all():
             "Lev3_N2_u140_to_400": r32["rms_over_nu"][:4],
             "Lev3_N2_u480": r32["rms_over_nu"][4],
             "Lev3_N2_p_300_400": r32["p_300_400"],
+            "Lev3_N2_p_350_450": r32["p_350_450"],
+            "Lev2_vs_Lev3_u400_pct": 100.0 * (sims[sim]["runs"]["Lev2_N2"]["rms_over_nu"][3] - r32["rms_over_nu"][3]) / r32["rms_over_nu"][3],
+            "Lev1_vs_Lev3_u400_pct": 100.0 * (sims[sim]["runs"]["Lev1_N2"]["rms_over_nu"][3] - r32["rms_over_nu"][3]) / r32["rms_over_nu"][3],
+            "N4_vs_N2_u400_pct": 100.0 * (r34["rms_over_nu"][3] - r32["rms_over_nu"][3]) / r32["rms_over_nu"][3],
             "matched_vs_r800_N2_u400_pct": pct_excess(r32["rms_over_nu"][3], r800_h10["extrap_N2"]["rms_over_nu"][3]),
             "matched_vs_r800_N3_u400_pct": pct_excess(r33["rms_over_nu"][3], r800_h10["extrap_N3"]["rms_over_nu"][3]),
             "matched_vs_r800_N4_u400_pct": pct_excess(r34["rms_over_nu"][3], r800_h10["extrap_N4"]["rms_over_nu"][3]),
         }
+
+    # Explicit N=2 -> N=4 shift comparison: noise-free linear vs full-GR SXS
+    def n4_vs_n2_pct(n2, n4):
+        return 100.0 * (n4 - n2) / n2
+
+    n2_to_n4_shifts = {
+        "lin_r0_400_u300_pct": n4_vs_n2_pct(r400_h05["extrap_N2"]["rms_over_nu"][2], r400_h05["extrap_N4"]["rms_over_nu"][2]),
+        "lin_r0_400_u400_pct": n4_vs_n2_pct(r400_h05["extrap_N2"]["rms_over_nu"][3], r400_h05["extrap_N4"]["rms_over_nu"][3]),
+        "lin_r0_400_u480_pct": n4_vs_n2_pct(r400_h05["extrap_N2"]["rms_over_nu"][4], r400_h05["extrap_N4"]["rms_over_nu"][4]),
+        "lin_r0_800_u300_pct": n4_vs_n2_pct(r800_h10["extrap_N2"]["rms_over_nu"][2], r800_h10["extrap_N4"]["rms_over_nu"][2]),
+        "lin_r0_800_u400_pct": n4_vs_n2_pct(r800_h10["extrap_N2"]["rms_over_nu"][3], r800_h10["extrap_N4"]["rms_over_nu"][3]),
+        "lin_r0_800_u480_pct": n4_vs_n2_pct(r800_h10["extrap_N2"]["rms_over_nu"][4], r800_h10["extrap_N4"]["rms_over_nu"][4]),
+        "sxs_3994_u400_pct": d0_seq["3994"]["N4_vs_N2_u400_pct"],
+        "sxs_3994_u480_pct": d0_seq["3994"]["N4_vs_N2_u480_pct"],
+        "sxs_3995_u400_pct": d0_seq["3995"]["N4_vs_N2_u400_pct"],
+        "sxs_3996_u400_pct": d0_seq["3996"]["N4_vs_N2_u400_pct"],
+        "sxs_3991_u400_pct": q_seq["3991"]["N4_vs_N2_u400_pct"],
+        "sxs_3997_u400_pct": q_seq["3997"]["N4_vs_N2_u400_pct"],
+        "sxs_3998_u400_pct": q_seq["3998"]["N4_vs_N2_u400_pct"],
+        "diff_3994_minus_lin800_u400_pp": d0_seq["3994"]["N4_vs_N2_u400_pct"] - n4_vs_n2_pct(r800_h10["extrap_N2"]["rms_over_nu"][3], r800_h10["extrap_N4"]["rms_over_nu"][3]),
+        "diff_3994_minus_lin800_u480_pp": d0_seq["3994"]["N4_vs_N2_u480_pct"] - n4_vs_n2_pct(r800_h10["extrap_N2"]["rms_over_nu"][4], r800_h10["extrap_N4"]["rms_over_nu"][4]),
+    }
+
+    # Conditional NR scri+ estimate assuming identical linear truncation bias (explicitly NOT a direct NR extrapolation)
+    nr_3994_n4_400 = s3994["Lev3_N4"]["rms_over_nu"][3]
+    nr_3994_n4_480 = s3994["Lev3_N4"]["rms_over_nu"][4]
+    conditional_nr_scri = {
+        "note": "CONDITIONAL ESTIMATE ONLY: divides NR 3994 Lev3 N=4 by (linear r0=800 N=4 / linear r0=800 scri+); assumes linear polynomial truncation bias transfers identically to NR. Public CaltechDATA SXS records do not provide the 24 raw finite-radius worldtubes.",
+        "u400": nr_3994_n4_400 * scri_r800["400"]["R2_invR_10k_20k_40k"] / r800_h10["extrap_N4"]["rms_over_nu"][3],
+        "u480": nr_3994_n4_480 * scri_r800["480"]["R2_invR_10k_20k_40k"] / r800_h10["extrap_N4"]["rms_over_nu"][4],
+    }
 
     d0_jump_nr_u400 = 100.0 * (sims["3996"]["runs"]["Lev3_N2"]["rms_over_nu"][3] - sims["3994"]["runs"]["Lev3_N2"]["rms_over_nu"][3]) / sims["3994"]["runs"]["Lev3_N2"]["rms_over_nu"][3]
     d0_jump_lin_u400 = 100.0 * (r400_h05["extrap_N2"]["rms_over_nu"][3] - r100_h05["extrap_N2"]["rms_over_nu"][3]) / r100_h05["extrap_N2"]["rms_over_nu"][3]
@@ -187,6 +312,12 @@ def compute_all():
         "r0_100_E_rad_over_mu2": r100_h05["far"]["E_rad_over_mu2"],
         "r0_400_E_rad_over_mu2": r400_h05["far"]["E_rad_over_mu2"],
         "convergence_checks": conv_checks,
+        "linear_scri_plus_extrapolation": {
+            "r0_400_h050": scri_r400,
+            "r0_800_h100": scri_r800,
+            "conditional_nr_3994_scri_estimate": conditional_nr_scri,
+        },
+        "N2_to_N4_shift_comparison": n2_to_n4_shifts,
         "r0_sweep": r0_sweep,
         "sxs_D0_sequence": d0_seq,
         "sxs_q_sequence": q_seq,
@@ -228,7 +359,8 @@ def main():
         print(
             f"T5_VERIFY_OK nr_D0_jump={kc['nr_D0_100_to_400_u400_pct']:.2f}% "
             f"lin_r0_jump={kc['lin_r0_100_to_400_N2_u400_pct']:.2f}% "
-            f"r600_vs_r800_u400={kc['r0_600_vs_r800_far_u400_deficit_pct']:.2f}%"
+            f"lin_N2_to_N4_u400={data['N2_to_N4_shift_comparison']['lin_r0_800_u400_pct']:.2f}% "
+            f"lin_scri_u400={data['linear_scri_plus_extrapolation']['r0_800_h100']['400']['R2_invR_10k_20k_40k']:.6e}"
         )
 
 

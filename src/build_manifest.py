@@ -9,7 +9,8 @@ import re
 import sys
 
 if sys.flags.optimize:
-    raise SystemExit("ERROR: Python -O / PYTHONOPTIMIZE is refused.")
+    print("ERROR: Python -O / PYTHONOPTIMIZE is refused.", file=sys.stderr)
+    sys.exit(2)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "manifest.json"

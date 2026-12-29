@@ -1,5 +1,5 @@
 {
-  "file_count": 22,
+  "file_count": 23,
   "files": {
     ".gitignore": {
       "bytes": 136,
@@ -10,12 +10,12 @@
       "sha256": "0490b90dc2e0ff00abe348e41a937b30a0ae3e859818b72ec3aaa820c59c1a27"
     },
     "README.md": {
-      "bytes": 4736,
-      "sha256": "95f35a4cbd249046295852ec1cd54f9be395ec9263889099efe7130aa3aaf560"
+      "bytes": 8209,
+      "sha256": "3b9ae19065061fe360ed55839b88bdf1067fc02c2b492ea5d82d038f42190b20"
     },
     "data/audit_report.json": {
-      "bytes": 8985,
-      "sha256": "759940d3eee3d949fb65519657500cfd619b0273391f38effcf0c3ea5d5d7532"
+      "bytes": 10529,
+      "sha256": "976f08362cab793858a75a417fe96d7fa3987cf3fc805a7fd4484a1804315d39"
     },
     "data/results_t1.json": {
       "bytes": 4590,
@@ -30,64 +30,68 @@
       "sha256": "3ac02e3d8a86bb123e9b65c9b996f00c74c38d9ccca06da15bc94c1e8ce042cf"
     },
     "data/results_t5.json": {
-      "bytes": 15023,
-      "sha256": "52cbdf2d96d59b0faa891d26c8a5febc58770772442153c39ef5f7fe0300e9a9"
+      "bytes": 23479,
+      "sha256": "ad9b7aea5d1b975fea741fa0fcc6e7d2c64bd33191417eeec580bc3be3361725"
     },
     "data/sxs_table1_summary.json": {
-      "bytes": 39922,
-      "sha256": "af1889a3db54881b98b687c09af1719fe9afd4ecf7a6b46b0e2a007cba45013c"
+      "bytes": 53309,
+      "sha256": "25ff124b382203f5b97bd96c25f1fd3fb90a1ee44d904d2c3bde9e62404c5b74"
     },
     "data/zerilli_results.json": {
-      "bytes": 16083,
-      "sha256": "59063169b854b590fc66b0e2261be6620c81aad4ef1273803cc730cafb46e0a1"
+      "bytes": 18098,
+      "sha256": "059fc57bb426c26a40c1a48546ee54f3ecb0b70a60d79deab9d6d89e813bd0cf"
     },
     "log.md": {
-      "bytes": 4228,
-      "sha256": "688b597e45564e8781268d896fc707ee876b8b9317ee19b3122cd8eaa9751926"
+      "bytes": 6606,
+      "sha256": "4a499ee099523b13a68df9a49a5523964463e12b8f35f1d60b491dd73199560a"
     },
     "proof.md": {
-      "bytes": 18641,
-      "sha256": "dfbca5cc1bb77fdd3210036450a57c11865ebb171adbd4f1d249517615b145da"
+      "bytes": 27490,
+      "sha256": "1a45d8a97207c343e575e3c3d079be8c7f070e70abc2737984bc3bc01562a4e1"
     },
     "src/analyze_comparison.py": {
-      "bytes": 12593,
-      "sha256": "99ccfd2c13f9982ad76950b23da2ddc4341a429621eecc58b59e37a72ccd070c"
+      "bytes": 20704,
+      "sha256": "ff8d71146cb2fdf98af3dc37826345a7cf3c526a8450834c6e70f73f3ea249bb"
     },
     "src/audit_literature.py": {
-      "bytes": 14619,
-      "sha256": "5fad47546af23300adeed65afa9373cc5674ceea85937f8dd56613f610cfbfbc"
+      "bytes": 17107,
+      "sha256": "ab73798eda66cc48bfad3ba4bdb346ebdf1ac204b90d7fff37afdea7aa266b3d"
     },
     "src/build_manifest.py": {
-      "bytes": 3818,
-      "sha256": "1a58dd567a2bc288f63c99c4bf84a938047b2950f28fe1f90ae2013f505cf486"
+      "bytes": 3840,
+      "sha256": "5437184f3df0513921bfe6f249772744659ff0328edefab06e681c79fd6ed764"
+    },
+    "src/extract_sxs.py": {
+      "bytes": 27484,
+      "sha256": "09a183eca6c9b39b521168e536ac69fbfaa95237dc0c5a6e4b67abf85cd9c0b1"
     },
     "src/prove_theorem_1.py": {
-      "bytes": 12450,
-      "sha256": "b7cd631f35e4495e0efac24d4c4b9462019f124d2ec96204ff0f00a372763947"
+      "bytes": 12472,
+      "sha256": "39ccb722b067deedaa9eff253ff5ba850f3d3ca18b01c12a513580643a878cf9"
     },
     "src/prove_theorem_2.py": {
-      "bytes": 8867,
-      "sha256": "b5fbfa3946b0644860e5939a66fd0dbf0231190b90d3b4d03d576162ca2e4fa9"
+      "bytes": 8889,
+      "sha256": "68cbce0be77cf46f0a0cda5784388fcd2ffcc98e4fc265f859da7a08fe0f4e32"
     },
     "src/prove_theorem_3.py": {
-      "bytes": 9511,
-      "sha256": "4b5f1c9ffdc54ca981b4ab7581a5c9d6821fe86ef186ee8e64a26d283b69dd51"
+      "bytes": 9533,
+      "sha256": "451f76cf7c01ba50c5d8dff3c344cdcca3d0524f885371ca715eb901aeeb86ff"
     },
     "src/tamper_suite.py": {
-      "bytes": 7670,
-      "sha256": "75244e296ef897b97843a2b757e36935481ff3d514144d25bc8c11e5f9c392f3"
+      "bytes": 8895,
+      "sha256": "ebf8e95cdaf7ec5b0cb3ee84105093be23dc7aeadfe21e1050f1360d2228a68f"
     },
     "src/zerilli_solver.cpp": {
-      "bytes": 30938,
-      "sha256": "0740528620761692bed0a4701f3651816428927eccbd348d2a8522bf15923de2"
+      "bytes": 31269,
+      "sha256": "d3898b1ce82da4a059421907f9c69a05acc4ced485f8e956dd350dca4b53ec50"
     },
     "trace/events.jsonl": {
       "bytes": 189496,
       "sha256": "4cc05b4caaf76ccaeb359fd2a35286cb77623c7c9da6ca54f938a205106b11f7"
     },
     "verify.sh": {
-      "bytes": 1865,
-      "sha256": "de8d204a2271bfdbcdb4859e1341967d1baea55c0442ffc5c422a61dc8c43e9f"
+      "bytes": 2015,
+      "sha256": "5267bcf482104e4feefa7fffa0e7d82eb434262f0c5875f70647e39e186d4368"
     }
   },
   "schema": "pc-manifest/1"

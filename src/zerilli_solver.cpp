@@ -2,7 +2,8 @@
 // (1) Horizon-exact double-null jump-corrected Zerilli (l=2, m=0) evolution
 //     for radial infall from rest at infinity (E=1, M=1, mu=1) across
 //     r0 in {100, 200, 300, 400, 600, 800} M, plus grid-refinement checks
-//     and near-scri+ radius check (R_obs = 5000, 10000 M), with simultaneous
+//     and near-scri+ radius convergence (R_obs = 5000, 10000, 20000, 40000 M
+//     at both r0=400M and r0=800M), with simultaneous
 //     extraction on all 24 nominal SXS radii [300..1200] M and exact N=2,3,4
 //     least-squares polynomial extrapolation in 1/R.
 // (2) Independent unit tests: static quadrupole (V=6/r^2), moving quadrupole,
@@ -682,7 +683,7 @@ int main(int argc, char** argv) {
     double static_rel_err = test_static_quadrupole();
 
     // Step 2: Sweep r0 in {100, 200, 300, 400, 600, 800} M at R_obs = 5000 M
-    // plus grid refinement h = 0.25 at r0=100, h=1.0 at r0=100,400, and R_obs = 10000 M at r0=400!
+    // plus grid refinement h = 0.25 at r0=100, h=1.0 at r0=100,400, and R_obs = 10k, 20k, 40k M at r0=400,800!
     struct Job { double r0, h, u_after, R_obs; bool sxs; std::string tag; };
     std::vector<Job> jobs = {
         {100.0, 1.00, 520.0,  5000.0, true,  "r0_100_h100_R5k"},
@@ -694,8 +695,12 @@ int main(int argc, char** argv) {
         {400.0, 0.50, 520.0,  5000.0, true,  "r0_400_h050_R5k"},
         {400.0, 0.50, 520.0, 10000.0, false, "r0_400_h050_R10k"},
         {400.0, 0.50, 520.0, 20000.0, false, "r0_400_h050_R20k"},
+        {400.0, 0.50, 520.0, 40000.0, false, "r0_400_h050_R40k"},
         {600.0, 1.00, 520.0,  5000.0, true,  "r0_600_h100_R5k"},
         {800.0, 1.00, 520.0,  5000.0, true,  "r0_800_h100_R5k"},
+        {800.0, 1.00, 520.0, 10000.0, false, "r0_800_h100_R10k"},
+        {800.0, 1.00, 520.0, 20000.0, false, "r0_800_h100_R20k"},
+        {800.0, 1.00, 520.0, 40000.0, false, "r0_800_h100_R40k"},
     };
 
     std::vector<RunResult> results;

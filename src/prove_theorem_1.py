@@ -17,7 +17,8 @@ import mpmath as mp
 import sympy as sp
 
 if sys.flags.optimize:
-    raise SystemExit("ERROR: Python -O / PYTHONOPTIMIZE is refused.")
+    print("ERROR: Python -O / PYTHONOPTIMIZE is refused.", file=sys.stderr)
+    sys.exit(2)
 
 flint.ctx.dps = 80
 mp.mp.dps = 80

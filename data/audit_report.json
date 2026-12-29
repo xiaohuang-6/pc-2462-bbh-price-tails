@@ -102,11 +102,13 @@
       "L2_noise_amp_ratio_N4_over_N2": 7.932,
       "flagged": true,
       "id": "AUD-09",
-      "interpretation": "Polynomial extrapolation order dominates the systematic budget at u=400-480M, exceeding both D0 (100->400M) and q (1->3) variations.",
+      "interpretation": "RETRACTED prior 'noise amplification' reading for this ~15-17% N=2->4 shift: the noise-free linear Zerilli baseline displays the same shift (~16.6% at u=400, ~21.6% at u=480), proving it is primarily downward polynomial truncation bias from finite radii [300,1200] M. The 7.932x L2 noise amplification accounts only for excess erratic spread on coarse/short-window runs (e.g., Lev1 and 3995 N=4).",
+      "linear_noise_free_u400_shift_pct": 16.615,
+      "linear_noise_free_u480_shift_pct": 21.631,
       "printed_or_prior": 10.0,
-      "quantity": "Extrapolation-order amplitude spread |N4 - N2|/N2 at u=400 (and u=480)",
+      "quantity": "Extrapolation-order amplitude shift (N4 - N2)/N2 at u=400 (and u=480): NR vs noise-free linear",
       "recomputed_converged": 15.492,
-      "source": "SXS:BBH:3994 Lev3 ExtraWaveforms.h5 (N=2, 3, 4)",
+      "source": "SXS:BBH:3994 Lev3 ExtraWaveforms.h5 vs noise-free linear r0=800 Zerilli (N=2, 3, 4)",
       "threshold_pct": 10.0,
       "u480_spread_pct": 19.26
     },
@@ -141,10 +143,25 @@
       "recomputed_converged": 2.7648450424452297e-05,
       "source": "SXS:BBH:3994 Lev3 inertial-frame Wigner-D unrotation + x->z alignment",
       "threshold_rel": 0.01
+    },
+    {
+      "N4_bias_vs_scri_pct": -3.876,
+      "flagged": true,
+      "id": "AUD-13",
+      "interpretation": "Matched-order N=2..4 agreement compares identically biased finite-radius polynomial fits and does NOT determine the news at future null infinity; for r0=800M, N=2 underestimates linear scri+ by -17.57% at u=400M (-22.61% at u=480M), while N=4 reduces the bias to -3.88% (-5.87% at u=480M).",
+      "linear_scri_plus_err_pct": 1.108,
+      "linear_scri_plus_u400": 2.3556457618025225e-06,
+      "printed_or_prior": 0.0,
+      "quantity": "Bias 100*(extrap_N2 - scri+)/scri+ at u=400M (and N=4 bias)",
+      "recomputed_converged": -17.572,
+      "source": "Linear r0=800M Zerilli 24-radius [300,1200]M polynomial fits vs R=5k..40k -> scri+ extrapolation",
+      "threshold_pct": 5.0,
+      "u480_N2_bias_vs_scri_pct": -22.612,
+      "u480_N4_bias_vs_scri_pct": -5.873
     }
   ],
-  "checked_by_calculation_count": 12,
-  "flagged_count": 5,
+  "checked_by_calculation_count": 13,
+  "flagged_count": 6,
   "manual_reading_only": [
     {
       "id": "MAN-01",
@@ -153,7 +170,7 @@
     },
     {
       "id": "MAN-02",
-      "note": "Card source 2 (settled[0]): De Amicis et al., PRL (2025); v1 PDF read, Fig. 1, 3, 4, 5, 6, 7 & Table I/II PNGs inspected.",
+      "note": "Card source 2 (settled[0]): De Amicis et al., PRL (2025); v1 PDF read, Fig. 1 (incl. inset), 3, 4, 5, 6, 7 & Table I/II PNGs inspected. Already reports agreement with linear infall, near-independence of D0 (Fig. 3), percent-level q dependence (p. 5), N=2 extrapolation decay bias vs RWZHyp scri+ (Fig. 5), and a growing late-time mismatch (p. 5, Fig. 1).",
       "source": "https://arxiv.org/abs/2412.06887"
     },
     {

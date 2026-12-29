@@ -1,4 +1,5 @@
 {
+  "extractor_script": "src/extract_sxs.py",
   "note": "Inertial-frame ell=2 news norm after exact Wigner-D(q) unrotation from RPDMB corotating frame; raw HDF5 files NOT redistributed.",
   "schema": "pc2462-sxs-table1/1",
   "simulations": {
@@ -17,8 +18,51 @@
       "doi": "https://doi.org/10.26138/SXS:BBH:3991v3.0",
       "id": "SXS:BBH:3991",
       "initial_adot": -0.0013885619492408,
+      "input_files": {
+        "Lev1_Strain_N2_h5": {
+          "bytes": 2077544,
+          "caltechdata_filename": "Lev1:Strain_N2.h5",
+          "local_alias": "SXS_3991_Lev1_Strain_N2.h5",
+          "md5": "8672ffa07138195958168d91f78431af",
+          "sha256": "f62865ba64407c85b5d00bb78f6738bc65bbbef4fc6a683f7bd238a9a8874f76",
+          "url": "https://data.caltech.edu/records/f1236-gxx66/files/Lev1%3AStrain_N2.h5?download=1"
+        },
+        "Lev2_Strain_N2_h5": {
+          "bytes": 2156613,
+          "caltechdata_filename": "Lev2:Strain_N2.h5",
+          "local_alias": "SXS_3991_Lev2_Strain_N2.h5",
+          "md5": "5c33d0a56da01f39dd794b4221fe4000",
+          "sha256": "7e3f69f5138f4b808cac777610862f1f9ecb29ee3a1fbc6389a43df8dbc47ff9",
+          "url": "https://data.caltech.edu/records/f1236-gxx66/files/Lev2%3AStrain_N2.h5?download=1"
+        },
+        "Lev3_ExtraWaveforms_h5": {
+          "bytes": 25345387,
+          "caltechdata_filename": "Lev3:ExtraWaveforms.h5",
+          "local_alias": "SXS_3991_Lev3_ExtraWaveforms.h5",
+          "md5": "ffe5184dc31160f4814c8c81d6ad25f4",
+          "sha256": "01af3523907d0bfb4c7e1827a6126e807ee50515307bf6b11f427928d198b736",
+          "url": "https://data.caltech.edu/records/f1236-gxx66/files/Lev3%3AExtraWaveforms.h5?download=1"
+        },
+        "Lev3_Strain_N2_h5": {
+          "bytes": 2114830,
+          "caltechdata_filename": "Lev3:Strain_N2.h5",
+          "local_alias": "SXS_3991_Lev3_Strain_N2.h5",
+          "md5": "e579b581561bd39855ffe88308b199a7",
+          "sha256": "156c3c5392c4b15d461bdc67e6a1e566da57a5850aa3128523f74bbc7252b18f",
+          "url": "https://data.caltech.edu/records/f1236-gxx66/files/Lev3%3AStrain_N2.h5?download=1"
+        },
+        "Lev3_metadata_json": {
+          "bytes": 3448,
+          "caltechdata_filename": "Lev3:metadata.json",
+          "local_alias": "SXS_3991_Lev3_metadata.json",
+          "md5": "427e80090846040d08213f16d03cb0ed",
+          "sha256": "14e95d546a03cbefb1e748ff39e30098c51694a22e765bf5a6327c482f0e3165",
+          "url": "https://data.caltech.edu/records/f1236-gxx66/files/Lev3%3Ametadata.json?download=1"
+        }
+      },
       "nu": 0.25,
       "q": 1.00000000109003,
+      "record_id": "f1236-gxx66",
       "relaxation_time": 13.0,
       "runs": {
         "Lev1_N2": {
@@ -217,8 +261,51 @@
       "doi": "https://doi.org/10.26138/SXS:BBH:3994v3.0",
       "id": "SXS:BBH:3994",
       "initial_adot": -0.0013885619492408,
+      "input_files": {
+        "Lev1_Strain_N2_h5": {
+          "bytes": 2299543,
+          "caltechdata_filename": "Lev1:Strain_N2.h5",
+          "local_alias": "SXS_3994_Lev1_Strain_N2.h5",
+          "md5": "ef1f657758f156558d4cc44bafe00bdf",
+          "sha256": "fb77cfcc08943e8b1b133f4a2d44c1cfa7203b49abdfb2a48cb44256c9362ddb",
+          "url": "https://data.caltech.edu/records/s1ca2-tjt44/files/Lev1%3AStrain_N2.h5?download=1"
+        },
+        "Lev2_Strain_N2_h5": {
+          "bytes": 2388115,
+          "caltechdata_filename": "Lev2:Strain_N2.h5",
+          "local_alias": "SXS_3994_Lev2_Strain_N2.h5",
+          "md5": "0ce328b46fe9c9288289e33fa3fc320c",
+          "sha256": "3239d30bf044cf5310380976201ec58864df3da7b8f485b5ab6fb7b6485fb918",
+          "url": "https://data.caltech.edu/records/s1ca2-tjt44/files/Lev2%3AStrain_N2.h5?download=1"
+        },
+        "Lev3_ExtraWaveforms_h5": {
+          "bytes": 26952350,
+          "caltechdata_filename": "Lev3:ExtraWaveforms.h5",
+          "local_alias": "SXS_3994_Lev3_ExtraWaveforms.h5",
+          "md5": "027a788607e3942ba37949f017bab5a2",
+          "sha256": "5ad93a026451f3d7b10bddcb2c5427d853d221fc230d0e899f97c04e63d655c0",
+          "url": "https://data.caltech.edu/records/s1ca2-tjt44/files/Lev3%3AExtraWaveforms.h5?download=1"
+        },
+        "Lev3_Strain_N2_h5": {
+          "bytes": 2357981,
+          "caltechdata_filename": "Lev3:Strain_N2.h5",
+          "local_alias": "SXS_3994_Lev3_Strain_N2.h5",
+          "md5": "51d3391b39b96ba4a5c3b50490095c0a",
+          "sha256": "dc7efc8198240e166266c8aa7dc30c30956535b18e3481633858cb3b37f66942",
+          "url": "https://data.caltech.edu/records/s1ca2-tjt44/files/Lev3%3AStrain_N2.h5?download=1"
+        },
+        "Lev3_metadata_json": {
+          "bytes": 3449,
+          "caltechdata_filename": "Lev3:metadata.json",
+          "local_alias": "SXS_3994_Lev3_metadata.json",
+          "md5": "d6a93b2ca1b9340cd2110846f987a33b",
+          "sha256": "76c7ca8172eba2a58fb34b36837a3830270ddff2c202fb8c2b8e42bfdaa10bcf",
+          "url": "https://data.caltech.edu/records/s1ca2-tjt44/files/Lev3%3Ametadata.json?download=1"
+        }
+      },
       "nu": 0.25,
       "q": 1.00000000109003,
+      "record_id": "s1ca2-tjt44",
       "relaxation_time": 13.0,
       "runs": {
         "Lev1_N2": {
@@ -417,8 +504,51 @@
       "doi": "https://doi.org/10.26138/SXS:BBH:3995v3.0",
       "id": "SXS:BBH:3995",
       "initial_adot": -0.0004970159135653,
+      "input_files": {
+        "Lev1_Strain_N2_h5": {
+          "bytes": 2839218,
+          "caltechdata_filename": "Lev1:Strain_N2.h5",
+          "local_alias": "SXS_3995_Lev1_Strain_N2.h5",
+          "md5": "4a1af248ba7cb119f23815c91d5a6263",
+          "sha256": "e73d81ab2a550f7e0b13a069b7f68637bee4e50600c133bae7553f57dc5533a2",
+          "url": "https://data.caltech.edu/records/3y7j6-01w96/files/Lev1%3AStrain_N2.h5?download=1"
+        },
+        "Lev2_Strain_N2_h5": {
+          "bytes": 2911172,
+          "caltechdata_filename": "Lev2:Strain_N2.h5",
+          "local_alias": "SXS_3995_Lev2_Strain_N2.h5",
+          "md5": "544d60df292e401c2b575b9cdc07eae6",
+          "sha256": "ad8c531c9aa1fbc430d0927b5175d28232902c20cac34df8d7601b1e6c3cd7ba",
+          "url": "https://data.caltech.edu/records/3y7j6-01w96/files/Lev2%3AStrain_N2.h5?download=1"
+        },
+        "Lev3_ExtraWaveforms_h5": {
+          "bytes": 35509225,
+          "caltechdata_filename": "Lev3:ExtraWaveforms.h5",
+          "local_alias": "SXS_3995_Lev3_ExtraWaveforms.h5",
+          "md5": "1f77f949a80963fe392786c459abc32e",
+          "sha256": "e2392b46f25e31f5f4732cbf9dfffa3b00046bfa0044033fb58f5e914c821a6e",
+          "url": "https://data.caltech.edu/records/3y7j6-01w96/files/Lev3%3AExtraWaveforms.h5?download=1"
+        },
+        "Lev3_Strain_N2_h5": {
+          "bytes": 2830690,
+          "caltechdata_filename": "Lev3:Strain_N2.h5",
+          "local_alias": "SXS_3995_Lev3_Strain_N2.h5",
+          "md5": "31359f2936eee1fa3a8fc70505737db0",
+          "sha256": "2fc04a56629de7239ce8aa495e138c4b13fbbdf803814d8909a43686c3edbed1",
+          "url": "https://data.caltech.edu/records/3y7j6-01w96/files/Lev3%3AStrain_N2.h5?download=1"
+        },
+        "Lev3_metadata_json": {
+          "bytes": 3419,
+          "caltechdata_filename": "Lev3:metadata.json",
+          "local_alias": "SXS_3995_Lev3_metadata.json",
+          "md5": "bd3fef16ed7b7b60d2f7464378702af7",
+          "sha256": "da33f751fea1458ea96cc2c8765898098df046170436898623067ae9052c421a",
+          "url": "https://data.caltech.edu/records/3y7j6-01w96/files/Lev3%3Ametadata.json?download=1"
+        }
+      },
       "nu": 0.25,
       "q": 1.0000000001773877,
+      "record_id": "3y7j6-01w96",
       "relaxation_time": 230.0,
       "runs": {
         "Lev1_N2": {
@@ -617,8 +747,51 @@
       "doi": "https://doi.org/10.26138/SXS:BBH:3996v3.0",
       "id": "SXS:BBH:3996",
       "initial_adot": -0.0001777121811753,
+      "input_files": {
+        "Lev1_Strain_N2_h5": {
+          "bytes": 3746546,
+          "caltechdata_filename": "Lev1:Strain_N2.h5",
+          "local_alias": "SXS_3996_Lev1_Strain_N2.h5",
+          "md5": "5c708f15b5ce29c52b30c0945bdfa01d",
+          "sha256": "8e13e093f91ea935b7397939dcee4ee94f83a3b53d31ab2cbac35b5972bff8b1",
+          "url": "https://data.caltech.edu/records/kw701-eqm12/files/Lev1%3AStrain_N2.h5?download=1"
+        },
+        "Lev2_Strain_N2_h5": {
+          "bytes": 3636592,
+          "caltechdata_filename": "Lev2:Strain_N2.h5",
+          "local_alias": "SXS_3996_Lev2_Strain_N2.h5",
+          "md5": "fb62072bc7d6b43595f8e5ef7e054181",
+          "sha256": "72bfbfb6aa37b67bebafc7510946984cbbf7f1cbe2e97987cf1eaaa95a51f3da",
+          "url": "https://data.caltech.edu/records/kw701-eqm12/files/Lev2%3AStrain_N2.h5?download=1"
+        },
+        "Lev3_ExtraWaveforms_h5": {
+          "bytes": 45045840,
+          "caltechdata_filename": "Lev3:ExtraWaveforms.h5",
+          "local_alias": "SXS_3996_Lev3_ExtraWaveforms.h5",
+          "md5": "7a2d0661668f50467616099c865b2922",
+          "sha256": "3c7baa4f006ca30be18aa2f38b287a5ae8e82de98f102d40e292e85ec183030d",
+          "url": "https://data.caltech.edu/records/kw701-eqm12/files/Lev3%3AExtraWaveforms.h5?download=1"
+        },
+        "Lev3_Strain_N2_h5": {
+          "bytes": 3662452,
+          "caltechdata_filename": "Lev3:Strain_N2.h5",
+          "local_alias": "SXS_3996_Lev3_Strain_N2.h5",
+          "md5": "3a01ece704d5114919bd41d29e577dca",
+          "sha256": "803bcb7499e02b2ba815eae5f282b01788e62a1448832ee696bcea4dc5bcff46",
+          "url": "https://data.caltech.edu/records/kw701-eqm12/files/Lev3%3AStrain_N2.h5?download=1"
+        },
+        "Lev3_metadata_json": {
+          "bytes": 3434,
+          "caltechdata_filename": "Lev3:metadata.json",
+          "local_alias": "SXS_3996_Lev3_metadata.json",
+          "md5": "35e247079221059bc6bcdb7fd44c06d2",
+          "sha256": "a8ac06fd14e884b86e665613e2a5339134cb48145bc3df27cd3f9e810cf4a9fd",
+          "url": "https://data.caltech.edu/records/kw701-eqm12/files/Lev3%3Ametadata.json?download=1"
+        }
+      },
       "nu": 0.24999999999999997,
       "q": 0.9999999994020106,
+      "record_id": "kw701-eqm12",
       "relaxation_time": 310.0,
       "runs": {
         "Lev1_N2": {
@@ -817,8 +990,51 @@
       "doi": "https://doi.org/10.26138/SXS:BBH:3997v3.0",
       "id": "SXS:BBH:3997",
       "initial_adot": -0.0013868515449613,
+      "input_files": {
+        "Lev1_Strain_N2_h5": {
+          "bytes": 2803713,
+          "caltechdata_filename": "Lev1:Strain_N2.h5",
+          "local_alias": "SXS_3997_Lev1_Strain_N2.h5",
+          "md5": "b04b844b2da7f736aa4a6ddcacec3ed9",
+          "sha256": "ea00abce3c25b24fe31122400024b6e35a89f59119a8c83587caa5d6c3697207",
+          "url": "https://data.caltech.edu/records/2pacq-ntj07/files/Lev1%3AStrain_N2.h5?download=1"
+        },
+        "Lev2_Strain_N2_h5": {
+          "bytes": 2762387,
+          "caltechdata_filename": "Lev2:Strain_N2.h5",
+          "local_alias": "SXS_3997_Lev2_Strain_N2.h5",
+          "md5": "0abee3e3e3d5def7a8fc419041cb603f",
+          "sha256": "9e59faf164b1bfa232190b989ab120a5833f90b17d9b14590023228fa2e8f88b",
+          "url": "https://data.caltech.edu/records/2pacq-ntj07/files/Lev2%3AStrain_N2.h5?download=1"
+        },
+        "Lev3_ExtraWaveforms_h5": {
+          "bytes": 30798596,
+          "caltechdata_filename": "Lev3:ExtraWaveforms.h5",
+          "local_alias": "SXS_3997_Lev3_ExtraWaveforms.h5",
+          "md5": "623b5c994fc89ca1f70eccc8d362c306",
+          "sha256": "ce28a4ce93bc57dcbae9c4567fed236078054d9d4b4641c8d113c9a3ed78d78f",
+          "url": "https://data.caltech.edu/records/2pacq-ntj07/files/Lev3%3AExtraWaveforms.h5?download=1"
+        },
+        "Lev3_Strain_N2_h5": {
+          "bytes": 2733762,
+          "caltechdata_filename": "Lev3:Strain_N2.h5",
+          "local_alias": "SXS_3997_Lev3_Strain_N2.h5",
+          "md5": "1386d26f42befa7641d465b1dca7fef6",
+          "sha256": "abe08f50167e6ea7e66e5f2020e31f8047efc51a9760a03305867aefa37b2b39",
+          "url": "https://data.caltech.edu/records/2pacq-ntj07/files/Lev3%3AStrain_N2.h5?download=1"
+        },
+        "Lev3_metadata_json": {
+          "bytes": 3451,
+          "caltechdata_filename": "Lev3:metadata.json",
+          "local_alias": "SXS_3997_Lev3_metadata.json",
+          "md5": "10faa4d941e9830b999be76ca031f0ce",
+          "sha256": "b20d6c30d71474b553e073e3a5e14ad91557da9f07735a35239e0b557db37c6f",
+          "url": "https://data.caltech.edu/records/2pacq-ntj07/files/Lev3%3Ametadata.json?download=1"
+        }
+      },
       "nu": 0.22222237859386382,
       "q": 1.9999957779656774,
+      "record_id": "2pacq-ntj07",
       "relaxation_time": 13.0,
       "runs": {
         "Lev1_N2": {
@@ -1017,8 +1233,51 @@
       "doi": "https://doi.org/10.26138/SXS:BBH:3998v3.0",
       "id": "SXS:BBH:3998",
       "initial_adot": -0.0014018611390627,
+      "input_files": {
+        "Lev1_Strain_N2_h5": {
+          "bytes": 2778903,
+          "caltechdata_filename": "Lev1:Strain_N2.h5",
+          "local_alias": "SXS_3998_Lev1_Strain_N2.h5",
+          "md5": "70711cf42e8711736301282e326d8aec",
+          "sha256": "069a6994202757bc3b4385a7787ecac4bbb55076397d7affa1eb612030b2fcdc",
+          "url": "https://data.caltech.edu/records/vab76-w7k42/files/Lev1%3AStrain_N2.h5?download=1"
+        },
+        "Lev2_Strain_N2_h5": {
+          "bytes": 2718306,
+          "caltechdata_filename": "Lev2:Strain_N2.h5",
+          "local_alias": "SXS_3998_Lev2_Strain_N2.h5",
+          "md5": "7bd783aa359c7dc584262d9c1c9ac671",
+          "sha256": "590fc8036e0072eb85481462e97eef8b3bfdf7fcf7479d50498691f7e3f2de3c",
+          "url": "https://data.caltech.edu/records/vab76-w7k42/files/Lev2%3AStrain_N2.h5?download=1"
+        },
+        "Lev3_ExtraWaveforms_h5": {
+          "bytes": 31816633,
+          "caltechdata_filename": "Lev3:ExtraWaveforms.h5",
+          "local_alias": "SXS_3998_Lev3_ExtraWaveforms.h5",
+          "md5": "0b659b9cc731c6c556bfa1e308e74278",
+          "sha256": "62f83bd985a284014f431564b8cdd9029b1ba0588eef0a0d7e586ac44eb9c6a2",
+          "url": "https://data.caltech.edu/records/vab76-w7k42/files/Lev3%3AExtraWaveforms.h5?download=1"
+        },
+        "Lev3_Strain_N2_h5": {
+          "bytes": 2714076,
+          "caltechdata_filename": "Lev3:Strain_N2.h5",
+          "local_alias": "SXS_3998_Lev3_Strain_N2.h5",
+          "md5": "6e7537c89dd0e1d08200c471af1cbbf4",
+          "sha256": "d919d23fae182f641750235897b3d70854ddbae7efa7060afbd7ba63c5ac0b46",
+          "url": "https://data.caltech.edu/records/vab76-w7k42/files/Lev3%3AStrain_N2.h5?download=1"
+        },
+        "Lev3_metadata_json": {
+          "bytes": 3441,
+          "caltechdata_filename": "Lev3:metadata.json",
+          "local_alias": "SXS_3998_Lev3_metadata.json",
+          "md5": "0939866f37d330a102ee3e0c93a60b92",
+          "sha256": "bdd2f5dea8fa297f675600edcaad3a100e762f708594b505e48b70d7b90610f1",
+          "url": "https://data.caltech.edu/records/vab76-w7k42/files/Lev3%3Ametadata.json?download=1"
+        }
+      },
       "nu": 0.18749972144188792,
       "q": 3.00000891386952,
+      "record_id": "vab76-w7k42",
       "relaxation_time": 13.0,
       "runs": {
         "Lev1_N2": {
@@ -1203,6 +1462,7 @@
       "url": "https://data.caltech.edu/records/vab76-w7k42"
     }
   },
+  "source_license_note": "Public CaltechDATA SXS v3.0 records (rights field unset in CaltechDATA API metadata); ~234 MiB raw HDF5 files are NOT redistributed.",
   "source_paper": "https://arxiv.org/abs/2412.06887",
   "u_samples": [
     140.0,
