@@ -1,0 +1,11 @@
+Licensing for PC-2462 submission materials:
+
+- Source code (`src/`, `verify.sh`): Apache License, Version 2.0
+  (http://www.apache.org/licenses/LICENSE-2.0)
+- Documentation, proofs, data summaries, and redacted provenance trace
+  (`README.md`, `proof.md`, `log.md`, `data/`, `trace/`): Creative Commons
+  Attribution 4.0 International (CC BY 4.0,
+  https://creativecommons.org/licenses/by/4.0/)
+
+No third-party copyrighted PDFs, LaTeX sources, or raw SXS HDF5 archive
+files are redistributed in this repository.

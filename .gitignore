@@ -1,0 +1,9 @@
+# Raw downloaded SXS waveforms and literature PDFs are never tracked
+*.h5
+*.pdf
+*.tex
+*.pyc
+*.pyo
+__pycache__/
+src/zerilli_solver
+/tmp/

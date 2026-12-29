@@ -1,0 +1,107 @@
+{
+  "compact_integral_tau4_coeff": "Tb**3/3 - Tin**3/3",
+  "compact_tau4_coeff": "-Tb**3/3 + Tin**3/3",
+  "dps": 80,
+  "eq_s5_printed_check": "Confirmed visually on 2504.06224 SM p. 1 PNG: printed -(2/z)(a+z^2) phi' matches exact SymPy reduction identically.",
+  "exponent_table": {
+    "2": {
+      "lin_scri_h": -4,
+      "lin_scri_hdot": -5,
+      "lin_scri_psi4": -6,
+      "lin_timelike_Psi": -7,
+      "nl_minus_lin_timelike_power_gain": 2,
+      "nl_timelike_second_order_2504_06224": -5
+    },
+    "3": {
+      "lin_scri_h": -5,
+      "lin_scri_hdot": -6,
+      "lin_scri_psi4": -7,
+      "lin_timelike_Psi": -9,
+      "nl_minus_lin_timelike_power_gain": 2,
+      "nl_timelike_second_order_2504_06224": -7
+    },
+    "4": {
+      "lin_scri_h": -6,
+      "lin_scri_hdot": -7,
+      "lin_scri_psi4": -8,
+      "lin_timelike_Psi": -11,
+      "nl_minus_lin_timelike_power_gain": 2,
+      "nl_timelike_second_order_2504_06224": -9
+    }
+  },
+  "extrapolation_operator_24r": {
+    "L2_ratio_N3_over_N2": 2.7883146139882404,
+    "L2_ratio_N4_over_N2": 7.932240933949684,
+    "N2": {
+      "degree": 2,
+      "gram_cond": 3911223558664.8228,
+      "lebesgue_L1": 6.570829940745532,
+      "max_poly_repro_err_80dps": "0",
+      "noise_amp_L2": 1.639533497882139,
+      "sum_w": 1.0,
+      "w_max": 0.8482524468031515,
+      "w_min": -0.31658825632955145
+    },
+    "N3": {
+      "degree": 3,
+      "gram_cond": 9.094213976967295e+18,
+      "lebesgue_L1": 18.204426999859574,
+      "max_poly_repro_err_80dps": "0",
+      "noise_amp_L2": 4.571535212268026,
+      "sum_w": 1.0,
+      "w_max": 2.6450590106902188,
+      "w_min": -1.3173274110543642
+    },
+    "N4": {
+      "degree": 4,
+      "gram_cond": 2.171174561937054e+25,
+      "lebesgue_L1": 52.49134883457777,
+      "max_poly_repro_err_80dps": "0",
+      "noise_amp_L2": 13.00517472448241,
+      "sum_w": 1.0,
+      "w_max": 7.5541837793822175,
+      "w_min": -3.7256912584197157
+    }
+  },
+  "flint_version": "0.9.0",
+  "identities_zero": {
+    "compact_tau1_2_3_coeffs": [
+      "0",
+      "0",
+      "0"
+    ],
+    "legendre_reduction_diff": "0",
+    "self_similar_ode_diff": "0"
+  },
+  "mpmath_version": "1.4.1",
+  "noncompact_integral_tau1_coeff": "1/3",
+  "sxs_radii": [
+    300,
+    310,
+    320,
+    332,
+    345,
+    358,
+    372,
+    388,
+    405,
+    424,
+    445,
+    467,
+    492,
+    520,
+    551,
+    587,
+    627,
+    673,
+    726,
+    788,
+    862,
+    951,
+    1061,
+    1200
+  ],
+  "sxs_radii_count": 24,
+  "sympy_version": "1.14.0",
+  "theorem": "T3_price_nonlinear_exponents_and_extrapolation_operator"
+}

@@ -1,0 +1,114 @@
+{
+  "F_rstar_E1_M1": "-4*sqrt(5)*sqrt(pi)*(r - 2)/(3*(2*r + 3))",
+  "G_rstar_E1_M1": "4*sqrt(5)*sqrt(pi)*(r - 2)*(6*r**2 + 8*r - 3)/(3*r**2*(2*r + 3)**2)",
+  "V_zerilli_l2": "6*(-2*M + r)*(3*M**3 + 6*M**2*r + 4*M*r**2 + 4*r**3)/(r**4*(3*M + 2*r)**2)",
+  "V_zerilli_l2_far_series": "111*M**2/(2*r**4) - 24*M/r**3 + 6/r**2",
+  "arb_80dps_quad_identity_err": "0.0",
+  "dac_eq14_bracket_lead": "1/4",
+  "dac_eq14_bracket_series": "239*M**2/(48*r**2) - 83*M/(48*r) + 1/4",
+  "delta_trunc_news_asymptotic": "6/Y**2 - 20/Y**3 + 45/Y**4",
+  "delta_trunc_news_formula": "(6*Y**2 + 4*Y + 1)/(Y + 1)**4",
+  "delta_trunc_strain_formula": "(3*Y**2 + 3*Y + 1)/(Y + 1)**3",
+  "dps": 80,
+  "flint_version": "0.9.0",
+  "flux_ratio_float": 2.449489742783178,
+  "flux_ratio_hdot20_over_psidot": "sqrt(6)",
+  "horizon_jumps_r2": {
+    "A_at_2": "8*sqrt(5)*sqrt(pi)/21",
+    "A_at_2_float": 1.5098389705165756,
+    "B_at_2": "-4*sqrt(5)*sqrt(pi)/7",
+    "B_at_2_float": -2.2647584557748632
+  },
+  "identities_zero": {
+    "IBP_source_residual": "0",
+    "V_mp_minus_V_zerilli": "0",
+    "total_deriv_jump_residual": "0"
+  },
+  "mpmath_version": "1.4.1",
+  "r0_truncation_table": {
+    "100": {
+      "T0_newtonian": 471.4045207910317,
+      "T_schw_to_LR": 496.3556835765952,
+      "dac_eq14_missing_frac_u400": 0.6440034865109848,
+      "dac_eq14_missing_frac_u480": 0.7108869968662909,
+      "delta_newt_u400": 0.623671669087887,
+      "delta_newt_u480": 0.6942450953421948,
+      "delta_schw_u400": 0.6028793584167778,
+      "delta_schw_u480": 0.6748321310937017
+    },
+    "1200": {
+      "T0_newtonian": 19595.917942265423,
+      "T_schw_to_LR": 19690.970535958666,
+      "dac_eq14_missing_frac_u400": 0.0027113963863831542,
+      "dac_eq14_missing_frac_u480": 0.0037841221788066566,
+      "delta_newt_u400": 0.0023374211821966793,
+      "delta_newt_u480": 0.0033215496418058186,
+      "delta_schw_u400": 0.0023156519321539015,
+      "delta_schw_u480": 0.003290820100074709
+    },
+    "1600": {
+      "T0_newtonian": 30169.88933062603,
+      "T_schw_to_LR": 30280.121329400612,
+      "dac_eq14_missing_frac_u400": 0.0011768774591367022,
+      "dac_eq14_missing_frac_u480": 0.0016499511518586355,
+      "delta_newt_u400": 0.001009433247536253,
+      "delta_newt_u480": 0.0014410059580354038,
+      "delta_schw_u400": 0.0010022559065052093,
+      "delta_schw_u480": 0.001430804528611922
+    },
+    "200": {
+      "T0_newtonian": 1333.3333333333333,
+      "T_schw_to_LR": 1370.1683860531818,
+      "dac_eq14_missing_frac_u400": 0.24714339559656393,
+      "dac_eq14_missing_frac_u480": 0.3041158079537352,
+      "delta_newt_u400": 0.22971884737929343,
+      "delta_newt_u480": 0.2867624609379677,
+      "delta_schw_u400": 0.2218835827290958,
+      "delta_schw_u480": 0.2777377274422873
+    },
+    "300": {
+      "T0_newtonian": 2449.489742783178,
+      "T_schw_to_LR": 2495.3886044255096,
+      "dac_eq14_missing_frac_u400": 0.10722054193679878,
+      "dac_eq14_missing_frac_u480": 0.1388675715424591,
+      "delta_newt_u400": 0.09726810547569568,
+      "delta_newt_u480": 0.12805383302819723,
+      "delta_schw_u400": 0.0945129640431334,
+      "delta_schw_u480": 0.1245956235384158
+    },
+    "400": {
+      "T0_newtonian": 3771.2361663282536,
+      "T_schw_to_LR": 3824.7577873976707,
+      "dac_eq14_missing_frac_u400": 0.05412733178520517,
+      "dac_eq14_missing_frac_u480": 0.07200319886373796,
+      "delta_newt_u400": 0.04837395202034039,
+      "delta_newt_u480": 0.06546220273232545,
+      "delta_schw_u400": 0.047236954506362346,
+      "delta_schw_u480": 0.06397240196203717
+    },
+    "600": {
+      "T0_newtonian": 6928.203230275509,
+      "T_schw_to_LR": 6994.490459466816,
+      "dac_eq14_missing_frac_u400": 0.018894930825428025,
+      "dac_eq14_missing_frac_u480": 0.02579047016982384,
+      "delta_newt_u400": 0.016601871465105368,
+      "delta_newt_u480": 0.023065619524556283,
+      "delta_schw_u400": 0.016316541420619852,
+      "delta_schw_u480": 0.022676361069710396
+    },
+    "800": {
+      "T0_newtonian": 10666.666666666666,
+      "T_schw_to_LR": 10743.702893860325,
+      "dac_eq14_missing_frac_u400": 0.008576280457060844,
+      "dac_eq14_missing_frac_u480": 0.011844798467537545,
+      "delta_newt_u400": 0.0074659404828080625,
+      "delta_newt_u480": 0.010497614560006856,
+      "delta_schw_u400": 0.007365579349877269,
+      "delta_schw_u480": 0.0103581894695699
+    }
+  },
+  "static_newtonian_quadrupole_coeff": "4*sqrt(5)*sqrt(pi)/5",
+  "static_newtonian_quadrupole_float": 3.1706618380848086,
+  "sympy_version": "1.14.0",
+  "theorem": "T1_zerilli_source_and_r0_truncation"
+}

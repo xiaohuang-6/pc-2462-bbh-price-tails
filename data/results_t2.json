@@ -1,0 +1,156 @@
+{
+  "dps": 80,
+  "flint_version": "0.9.0",
+  "ft_80dps_quad_err": "0.0",
+  "gaussian_suppression_table": {
+    "0": {
+      "exp_neg_alpha2_half": 1.0,
+      "suppression_factor": 1.0,
+      "suppression_factor_80dps": "1.00000000000000000000000000"
+    },
+    "1": {
+      "exp_neg_alpha2_half": 0.6065306597126334,
+      "suppression_factor": 1.6487212707001282,
+      "suppression_factor_80dps": "[1.6487212707001281468486507"
+    },
+    "2": {
+      "exp_neg_alpha2_half": 0.1353352832366127,
+      "suppression_factor": 7.38905609893065,
+      "suppression_factor_80dps": "[7.3890560989306502272304274"
+    },
+    "3": {
+      "exp_neg_alpha2_half": 0.011108996538242306,
+      "suppression_factor": 90.01713130052181,
+      "suppression_factor_80dps": "[90.017131300521813550115456"
+    },
+    "4": {
+      "exp_neg_alpha2_half": 0.00033546262790251185,
+      "suppression_factor": 2980.9579870417283,
+      "suppression_factor_80dps": "[2980.9579870417282747435920"
+    },
+    "5": {
+      "exp_neg_alpha2_half": 3.726653172078671e-06,
+      "suppression_factor": 268337.2865208745,
+      "suppression_factor_80dps": "[268337.28652087445695647967"
+    }
+  },
+  "identities_zero": {
+    "fourier_transform_diff": "0",
+    "kerr_y_diff": "0",
+    "moment_m2_diff": "0",
+    "moment_m4_diff": "0",
+    "nu_c_diff": "0",
+    "tilde_psi_0_minus_exp": "0"
+  },
+  "kerr_K_max_entry": {
+    "K_a": 26.90550706099825,
+    "K_over_K0": 1.8466374098145677,
+    "a_over_M": 0.6,
+    "c22_ISCO_printed": 0.2417,
+    "exp_neg_pi_y": 0.008983291021129427,
+    "y_a": 1.5
+  },
+  "kerr_isco_table": [
+    {
+      "K_a": 14.57,
+      "K_over_K0": 1.0,
+      "a_over_M": 0.0,
+      "c22_ISCO_printed": 14.57,
+      "exp_neg_pi_y": 1.0,
+      "y_a": 0.0
+    },
+    {
+      "K_a": 17.60805438774763,
+      "K_over_K0": 1.2085143711563233,
+      "a_over_M": 0.1,
+      "c22_ISCO_printed": 9.364,
+      "exp_neg_pi_y": 0.5318020829442597,
+      "y_a": 0.20100756305184242
+    },
+    {
+      "K_a": 20.448617968317766,
+      "K_over_K0": 1.403474122739723,
+      "a_over_M": 0.2,
+      "c22_ISCO_printed": 5.671,
+      "exp_neg_pi_y": 0.2773292556390075,
+      "y_a": 0.408248290463863
+    },
+    {
+      "K_a": 22.932085583108854,
+      "K_over_K0": 1.5739248855942933,
+      "a_over_M": 0.3,
+      "c22_ISCO_printed": 3.179,
+      "exp_neg_pi_y": 0.13862672840980342,
+      "y_a": 0.628970902033151
+    },
+    {
+      "K_a": 24.911527296279605,
+      "K_over_K0": 1.709782244082334,
+      "a_over_M": 0.4,
+      "c22_ISCO_printed": 1.605,
+      "exp_neg_pi_y": 0.0644280047911674,
+      "y_a": 0.8728715609439696
+    },
+    {
+      "K_a": 26.25664961197684,
+      "K_over_K0": 1.8021036109798791,
+      "a_over_M": 0.5,
+      "c22_ISCO_printed": 0.6979,
+      "exp_neg_pi_y": 0.02657993347641949,
+      "y_a": 1.1547005383792515
+    },
+    {
+      "K_a": 26.90550706099825,
+      "K_over_K0": 1.8466374098145677,
+      "a_over_M": 0.6,
+      "c22_ISCO_printed": 0.2417,
+      "exp_neg_pi_y": 0.008983291021129427,
+      "y_a": 1.5
+    },
+    {
+      "K_a": 26.805203370447636,
+      "K_over_K0": 1.8397531482805514,
+      "a_over_M": 0.7,
+      "c22_ISCO_printed": 0.05669,
+      "exp_neg_pi_y": 0.002114887890106439,
+      "y_a": 1.9603921176392136
+    },
+    {
+      "K_a": 25.995181513755146,
+      "K_over_K0": 1.7841579625089325,
+      "a_over_M": 0.8,
+      "c22_ISCO_printed": 0.005978,
+      "exp_neg_pi_y": 0.00022996569563620044,
+      "y_a": 2.6666666666666665
+    },
+    {
+      "K_a": 24.519433313861402,
+      "K_over_K0": 1.6828711951860948,
+      "a_over_M": 0.9,
+      "c22_ISCO_printed": 5.693e-05,
+      "exp_neg_pi_y": 2.3218318005667837e-06,
+      "y_a": 4.129483209670112
+    }
+  ],
+  "kerr_y_formula": "a_k*m_k/sqrt(M_k**2 - a_k**2)",
+  "l2_coeff_prefactors": {
+    "c7_exact_no_sqrt3": "192/5",
+    "c8_exact_no_sqrt3": "448/5",
+    "ratio_c8_over_c7": "7/3"
+  },
+  "leaver_moments": {
+    "m0": "1",
+    "m2": "1 - alpha**2",
+    "m4": "alpha**4 - 6*alpha**2 + 3"
+  },
+  "mpmath_version": "1.4.1",
+  "nu_c_80dps": "[0.1762459394377370594070455",
+  "nu_c_schwarzschild_l2n0": 0.17624593943773706,
+  "subleading_ratio_r0_100": {
+    "1300": 0.1794871794871795,
+    "300": 0.7777777777777778,
+    "400": 0.5833333333333334
+  },
+  "sympy_version": "1.14.0",
+  "theorem": "T2_spectral_and_kerr_spin_suppression"
+}

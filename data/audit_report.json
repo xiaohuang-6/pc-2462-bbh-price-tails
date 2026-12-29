@@ -1,0 +1,217 @@
+{
+  "checked_by_calculation": [
+    {
+      "delta_pct_points": 30.679,
+      "flagged": true,
+      "id": "AUD-01",
+      "interpretation": "Starting zero-ID Zerilli at r0=100M creates a large spurious deficit from omitted past hereditary-tail radiation; converging r0 removes the artifact.",
+      "printed_or_prior": 30.892,
+      "quantity": "3994 Lev3 N=2 excess 100*(NR-lin)/NR at u=400: r0=100M vs r0=800M",
+      "recomputed_converged": 0.213,
+      "source": "OpenRSI Issue #7757 (not-accepted) vs r0-converged Zerilli solver",
+      "threshold_pct_points": 5.0
+    },
+    {
+      "flagged": true,
+      "id": "AUD-02",
+      "interpretation": "NR XCTS ID at D0=100M varies by only a few percent up to D0=400M, whereas zero-ID linear grows by tens of percent; matching r0=D0 is invalid.",
+      "jump_ratio_lin_over_nr": 26.744,
+      "printed_or_prior": 1.64,
+      "quantity": "u=400 N=2 amplitude shift from separation 100M->400M (NR vs zero-ID linear)",
+      "recomputed_converged": 43.872,
+      "source": "arXiv:2412.06887 End Matter Fig. 3 + SXS:BBH:3994/3995/3996",
+      "threshold_ratio": 3.0
+    },
+    {
+      "flagged": false,
+      "id": "AUD-03",
+      "interpretation": "Exact arithmetic consistency across Table I (R_out=4000, 8000) and Table II (R_out=1300, 2300).",
+      "max_abs_err": 0.0,
+      "printed_or_prior": [
+        1600,
+        5600,
+        -1100,
+        -100
+      ],
+      "quantity": "Causal contact time u_con = R_out - 2*1200M",
+      "recomputed_converged": [
+        1600,
+        5600,
+        -1100,
+        -100
+      ],
+      "source": "arXiv:2412.06887 Table I & Table II",
+      "threshold_abs_err": 1.0
+    },
+    {
+      "flagged": false,
+      "id": "AUD-04",
+      "interpretation": "Exact Berti QNM formula matches printed nu_c ~ 0.176 to ~0.14%.",
+      "printed_or_prior": 0.176,
+      "quantity": "Critical carrier frequency nu_c for Schwarzschild l=2, n=0 QNM",
+      "recomputed_converged": 0.176246,
+      "rel_diff": 0.001397,
+      "source": "arXiv:2606.02146 p. 4 Eq. (4) discussion",
+      "threshold_rel": 0.01
+    },
+    {
+      "flagged": false,
+      "id": "AUD-05",
+      "interpretation": "Matches printed 0.18 to ~0.28%.",
+      "printed_or_prior": 0.18,
+      "quantity": "Subleading ratio (7/3)*(r0/t) at r0=100, t=1300",
+      "recomputed_converged": 0.179487,
+      "rel_diff": 0.002849,
+      "source": "arXiv:2606.02146 p. 4 Eq. (12)",
+      "threshold_rel": 0.01
+    },
+    {
+      "flagged": true,
+      "id": "AUD-06",
+      "interpretation": "Printed p. 2 states 'a factor of 10^6' for alpha=5, which overstates exact exp(25/2) = 2.6834e5 by 3.727x (alpha=3 gives exp(9/2) = 90.02 vs ~100).",
+      "printed_or_prior": 1000000.0,
+      "printed_over_exact_ratio": 3.7267,
+      "quantity": "Gaussian suppression factor exp(alpha^2/2) at alpha=5",
+      "recomputed_converged": 268337.287,
+      "source": "arXiv:2606.02146 p. 2 (left col., verified on rendered PNG)",
+      "threshold_ratio": 1.5
+    },
+    {
+      "flagged": false,
+      "id": "AUD-07",
+      "interpretation": "Matches printed factor 1.85 to ~0.18%.",
+      "printed_or_prior": 1.85,
+      "quantity": "Kerr ISCO prefactor ratio |K(0.6M)| / |K(0)| using exact y=2a/sqrt(1-a^2)",
+      "recomputed_converged": 1.84664,
+      "rel_diff": 0.001818,
+      "source": "arXiv:2612.29348 p. 3 Table I & Fig. 2",
+      "threshold_rel": 0.01
+    },
+    {
+      "flagged": false,
+      "id": "AUD-08",
+      "interpretation": "Confirms absolute normalization of Martel-Poisson Zerilli source and energy flux to <0.1%.",
+      "printed_or_prior": 0.0092,
+      "quantity": "Radiated l=2 energy E_rad / mu^2 for radial infall from rest at infinity",
+      "recomputed_converged": 0.009193,
+      "rel_diff": 0.00071,
+      "source": "Davis, Ruffini, Press & Price (1971) vs Zerilli C++17 solver (r0=400M, h=0.5M)",
+      "threshold_rel": 0.02
+    },
+    {
+      "L2_noise_amp_ratio_N4_over_N2": 7.932,
+      "flagged": true,
+      "id": "AUD-09",
+      "interpretation": "Polynomial extrapolation order dominates the systematic budget at u=400-480M, exceeding both D0 (100->400M) and q (1->3) variations.",
+      "printed_or_prior": 10.0,
+      "quantity": "Extrapolation-order amplitude spread |N4 - N2|/N2 at u=400 (and u=480)",
+      "recomputed_converged": 15.492,
+      "source": "SXS:BBH:3994 Lev3 ExtraWaveforms.h5 (N=2, 3, 4)",
+      "threshold_pct": 10.0,
+      "u480_spread_pct": 19.26
+    },
+    {
+      "flagged": false,
+      "id": "AUD-10",
+      "interpretation": "Within 1.33% of asymptotic Price value -6.0 at t in [1200, 4000] M in extreme-mass-ratio ppBHPT.",
+      "printed_or_prior": -5.92,
+      "quantity": "Psi4_(2,2) tail exponent on t in [1200, 4000] M vs asymptotic -(l+4) = -6",
+      "recomputed_converged": -6.0,
+      "rel_diff": 0.013333,
+      "source": "arXiv:2511.21898 (Islam, Faggioli & Khanna 2026)",
+      "threshold_rel": 0.02
+    },
+    {
+      "flagged": true,
+      "id": "AUD-11",
+      "interpretation": "Tests finite-time (t in [380,440]M, r0=80M, sigma=6M) RW tail suppression against leading exp(-alpha^2/2); flags O(alpha^2 sigma^2/r0^2) and finite-time subleading deviations.",
+      "printed_or_prior": 0.0,
+      "quantity": "Max relative deviation of normalized tail amplitude A7(alpha) from exp(-alpha^2/2) for alpha <= 3 (subleading O(alpha^2 sigma^2/r0^2) + finite-t present)",
+      "recomputed_converged": 0.17906,
+      "source": "arXiv:2606.02146 Eq. (11) vs independent C++17 RW l=2 evolution",
+      "threshold_rel": 0.15
+    },
+    {
+      "flagged": false,
+      "h20_frac_at_peak": 0.9999999989854244,
+      "id": "AUD-12",
+      "interpretation": "Verifies cylindrical symmetry of head-on collision after exact Wigner-D frame rotation.",
+      "printed_or_prior": 0.0,
+      "quantity": "Relative difference between |(2,0)| and full l=2 news norm at u=400M",
+      "recomputed_converged": 2.7648450424452297e-05,
+      "source": "SXS:BBH:3994 Lev3 inertial-frame Wigner-D unrotation + x->z alignment",
+      "threshold_rel": 0.01
+    }
+  ],
+  "checked_by_calculation_count": 12,
+  "flagged_count": 5,
+  "manual_reading_only": [
+    {
+      "id": "MAN-01",
+      "note": "Card source 1 (posed): LISA waveform modelling Living Rev Relativ 28, 9 (2025); PDF downloaded and catalogued.",
+      "source": "https://arxiv.org/abs/2311.01300"
+    },
+    {
+      "id": "MAN-02",
+      "note": "Card source 2 (settled[0]): De Amicis et al., PRL (2025); v1 PDF read, Fig. 1, 3, 4, 5, 6, 7 & Table I/II PNGs inspected.",
+      "source": "https://arxiv.org/abs/2412.06887"
+    },
+    {
+      "id": "MAN-03",
+      "note": "Card source 3 (progress): Leon Vega et al. (June 2026); v1 PDF read, pp. 2-4 PNGs inspected.",
+      "source": "https://arxiv.org/abs/2606.02146"
+    },
+    {
+      "id": "MAN-04",
+      "note": "Card settled[1] (PRD 110, 104005): De Amicis, Albanesi & Carullo (2024); v1 PDF read, Appendix A-B & Fig. 12 PNGs inspected.",
+      "source": "https://arxiv.org/abs/2406.17018"
+    },
+    {
+      "id": "MAN-05",
+      "note": "Martel & Poisson (2005), PRD 71, 104003; pp. 5-6, 8-9 PNGs visually checked for Eqs. (4.17)-(4.27) & (6.16).",
+      "source": "https://arxiv.org/abs/gr-qc/0502028"
+    },
+    {
+      "id": "MAN-06",
+      "note": "Lousto & Price (1997); double-null characteristic scheme reference PDF downloaded.",
+      "source": "https://arxiv.org/abs/gr-qc/9609012"
+    },
+    {
+      "id": "MAN-07",
+      "note": "Cardoso et al. (2024), PRD 109, L121502: Hushing black holes, source-driven & nonlinear tails.",
+      "source": "https://arxiv.org/abs/2405.12290"
+    },
+    {
+      "id": "MAN-08",
+      "note": "Ma et al. (2025), CCM late-time tails in head-on, quasi-head-on, eccentric (e>0.8), and quasicircular mergers; p. 6 PNG inspected.",
+      "source": "https://arxiv.org/abs/2412.06906"
+    },
+    {
+      "id": "MAN-09",
+      "note": "Kehagias & Riotto (2025): second-order even-parity nonlinear tail t^{-(2l+1)}; SM p. 1 PNG visually checked for Eq. (S5).",
+      "source": "https://arxiv.org/abs/2504.06224"
+    },
+    {
+      "id": "MAN-10",
+      "note": "Kehagias & Riotto (2025): AdS2 x S2 perspective on nonlinear ringdown tails.",
+      "source": "https://arxiv.org/abs/2506.14475"
+    },
+    {
+      "id": "MAN-11",
+      "note": "Islam, Faggioli & Khanna (2026), PRD 113, 124025: 15 spin-aligned eccentric ppBHPT simulations (chi in [-0.9,0.9], e_LSO in [0.8,0.95]).",
+      "source": "https://arxiv.org/abs/2511.21898"
+    },
+    {
+      "id": "MAN-12",
+      "note": "Ling et al. (2026): nonlinear tails in Kerr black hole ringdown.",
+      "source": "https://arxiv.org/abs/2603.20379"
+    },
+    {
+      "id": "MAN-13",
+      "note": "Yin, Lo, Watarai & Chen (17 Dec 2026): Orbital Fingerprints in Late-time Tails; pp. 2-3 PNGs visually checked, including 10^6x abrupt turn-on warning.",
+      "source": "https://arxiv.org/abs/2612.29348"
+    }
+  ],
+  "manual_reading_only_count": 13,
+  "schema": "pc2462-dynamic-audit/1"
+}
